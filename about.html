@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>👑 Admin Panel</h1>
+
+    <input id="name" placeholder="Medicine name">
+    <input id="effects" placeholder="Side effects">
+    <input id="remedy" placeholder="Remedy">
+
+    <button onclick="addMedicine()">Add Medicine</button>
+
+    <p id="msg"></p>
+</div>
+
+<script>
+// 🔒 Check admin
+const role = localStorage.getItem("role");
+
+if(role !== "admin"){
+    alert("❌ Access denied");
+    window.location.href = "index.html";
+}
+
+// ➕ Add medicine
+async function addMedicine(){
+    let name = document.getElementById("name").value;
+    let side_effects = document.getElementById("effects").value;
+    let remedy = document.getElementById("remedy").value;
+
+    let res = await fetch("http://localhost:3000/add-medicine", {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({name, side_effects, remedy})
+    });
+
+    let data = await res.json();
+
+    document.getElementById("msg").innerText =
+        data.success ? "✅ Medicine Added" : "❌ Error";
+}
+</script>
+
+</body>
+</html>
